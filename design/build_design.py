@@ -10,7 +10,7 @@ source=source.replace('href="index.html#','href="design/index.html#')
 source=source.replace('href="index.html"','href="design/index.html"')
 source=source.replace('Концепция нового сайта','Дизайн главной · Вариант 02')
 source=source.replace('<title>Строительная компания полного цикла в Минске — НЕВАСТРОЙ · Прототип</title>','<title>НЕВАСТРОЙ — дизайн главной страницы</title>')
-source=source.replace('Фотографии: neva.by · Независимый прототип','Фото: neva.by · BELEXPO на первом экране — AI-визуализация')
+source=source.replace('Фотографии: neva.by · Независимый прототип','Фото: neva.by · Визуализации первого экрана созданы с AI')
 photos=[1,3,4,0,2,7]
 count=[0]
 def service(match):
@@ -36,8 +36,20 @@ for path in pages:
   page=page.replace('<link rel="stylesheet" href="assets/motion/motion.css">','<link rel="stylesheet" href="assets/motion/motion.css"><link rel="stylesheet" href="design/style.css">')
   page=page.replace('Концепция нового сайта','Дизайн сайта · Вариант 02')
  page=design_links(page)
+ page=re.sub(r'<div class="prototype-bar">.*?</div></div>','',page,flags=re.S)
+ page=re.sub(r'<p class="(?:eyebrow|hero-kicker)">.*?</p>','',page,flags=re.S)
+ page=re.sub(r'<span class="eyebrow">.*?</span>','',page,flags=re.S)
+ page=re.sub(r'<span class="service-category">.*?</span>','',page,flags=re.S)
+ page=page.replace(' data-moment="word-highlight"','')
+ page=page.replace('<script src="assets/app.js" defer></script>','<script src="assets/app.js" defer></script><script src="design/interactions.js" defer></script>')
+ if rel.as_posix()=='index.html':
+  page=page.replace('<span>ОБЪЕКТ ИЗ ПОРТФОЛИО</span>','')
+  page=page.replace('<div class="hero-photo-panel">','<div class="hero-photo-panel" role="region" aria-label="Проекты компании" aria-roledescription="карусель">')
+  controls='<div class="hero-controls"><button data-slide="previous" aria-label="Предыдущий проект">←</button><button data-slide="pause" aria-label="Приостановить смену проектов">Пауза</button><button data-slide="next" aria-label="Следующий проект">→</button><span class="slide-status" aria-live="off">1 / 2</span></div>'
+  page=page.replace('<span class="round-link" aria-hidden="true">↗</span></a></div></div></section>','<span class="round-link" aria-hidden="true">↗</span></a>'+controls+'</div></div></section>',1)
  for root in [D,target]:
   out=root/rel;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page,encoding='utf-8')
 shutil.copy2(D/'style.css',target/'style.css')
+shutil.copy2(D/'interactions.js',target/'interactions.js')
 if (D/'assets').exists():shutil.copytree(D/'assets',target/'assets',dirs_exist_ok=True)
 print(f'Design built: {len(pages)} pages; original prototype preserved.')
