@@ -4,6 +4,13 @@
  let last=scrollY,travel=0,direction=0,frame=false;
  addEventListener('scroll',()=>{if(frame)return;frame=true;requestAnimationFrame(()=>{const y=Math.max(0,scrollY),delta=y-last;const next=Math.sign(delta);if(next!==direction){travel=0;direction=next;}travel+=Math.abs(delta);if(y<60||header.contains(document.activeElement)||document.querySelector('#navigation.open')||header.querySelector('details[open]'))header.classList.remove('header-hidden');else if(travel>14)header.classList.toggle('header-hidden',delta>0);last=y;frame=false;});},{passive:true});
  header.addEventListener('focusin',()=>header.classList.remove('header-hidden'));
+ if(!reduced.matches&&'IntersectionObserver' in window){
+  const blocks=[...document.querySelectorAll('main>section:not(.design-hero):not(.statement)>.wrap,footer>.wrap')];
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('scroll-visible');observer.unobserve(entry.target);}}},{rootMargin:'0px 0px -6% 0px',threshold:0});
+  for(const block of blocks){if(block.getBoundingClientRect().top>=innerHeight){block.classList.add('scroll-reveal');observer.observe(block);}}
+  document.addEventListener('focusin',event=>event.target.closest('.scroll-reveal')?.classList.add('scroll-visible'));
+  reduced.addEventListener('change',()=>{if(reduced.matches){observer.disconnect();blocks.forEach(block=>block.classList.add('scroll-visible'));}});
+ }
  const panel=document.querySelector('.statement>.wrap');
  if(panel&&!reduced.matches){
   panel.classList.add('statement-ready');let revealAt=0,highlightTimer;
