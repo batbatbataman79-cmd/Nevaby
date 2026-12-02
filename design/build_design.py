@@ -45,7 +45,7 @@ for path in pages:
  if rel.as_posix()=='index.html':
   page=page.replace('<span>ОБЪЕКТ ИЗ ПОРТФОЛИО</span>','')
   page=page.replace('<div class="hero-photo-panel">','<div class="hero-photo-panel" role="region" aria-label="Проекты компании" aria-roledescription="карусель">')
-  controls='<div class="hero-controls"><button data-slide="previous" aria-label="Предыдущий проект">←</button><button data-slide="pause" aria-label="Приостановить смену проектов">Пауза</button><button data-slide="next" aria-label="Следующий проект">→</button><span class="slide-status" aria-live="off">1 / 2</span></div>'
+  controls='<div class="hero-controls"><button data-slide="previous" aria-label="Предыдущий проект">←</button><button data-slide="next" aria-label="Следующий проект">→</button><span class="slide-status" aria-live="off">1 / 3</span></div>'
   page=page.replace('<span class="round-link" aria-hidden="true">↗</span></a></div></div></section>','<span class="round-link" aria-hidden="true">↗</span></a>'+controls+'</div></div></section>',1)
  for root in [D,target]:
   out=root/rel;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page,encoding='utf-8')
