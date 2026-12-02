@@ -19,6 +19,25 @@ def service(match):
 source=re.sub(r'<a class="service-card card".*?</a>',service,source,flags=re.S)
 (D/'index.html').write_text(source,encoding='utf-8')
 target=R/'docs/design';target.mkdir(parents=True,exist_ok=True)
-for name in ['index.html','style.css']:shutil.copy2(D/name,target/name)
+def design_links(page):
+ def replace(m):
+  href=m[1]
+  if '.html' in href and not re.match(r'^[a-zA-Z]+:|//',href) and not href.startswith('design/'):
+   href='design/'+href
+  return 'href="'+href+'"'
+ return re.sub(r'href="([^\"]+)"',replace,page)
+pages=[p for p in (R/'docs').rglob('*.html') if 'design' not in p.relative_to(R/'docs').parts and 'assets' not in p.relative_to(R/'docs').parts]
+for path in pages:
+ rel=path.relative_to(R/'docs')
+ if rel.as_posix()=='index.html':page=source
+ else:
+  page=path.read_text(encoding='utf-8');depth=len(rel.parts)-1
+  page=re.sub(r'<base href="[^\"]*">','<base href="'+('../'*(depth+1))+'">',page)
+  page=page.replace('<link rel="stylesheet" href="assets/motion/motion.css">','<link rel="stylesheet" href="assets/motion/motion.css"><link rel="stylesheet" href="design/style.css">')
+  page=page.replace('Концепция нового сайта','Дизайн сайта · Вариант 02')
+ page=design_links(page)
+ for root in [D,target]:
+  out=root/rel;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page,encoding='utf-8')
+shutil.copy2(D/'style.css',target/'style.css')
 if (D/'assets').exists():shutil.copytree(D/'assets',target/'assets',dirs_exist_ok=True)
-print('Design home built; prototype pages unchanged.')
+print(f'Design built: {len(pages)} pages; original prototype preserved.')
