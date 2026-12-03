@@ -4,6 +4,7 @@ from company_page import render_company
 from service_page import render_general_contract
 from specialist_pages import render_specialist
 from service_content import SERVICES
+from objects_page import render_objects
 R=Path(__file__).resolve().parent.parent
 D=R/'design'
 source=(R/'docs/index.html').read_text(encoding='utf-8')
@@ -71,6 +72,7 @@ for path in pages:
   controls='<div class="hero-controls"><button data-slide="previous" aria-label="Предыдущий проект">←</button><button data-slide="next" aria-label="Следующий проект">→</button><span class="slide-status" aria-live="off">1 / 3</span></div>'
   page=page.replace('<span class="round-link" aria-hidden="true">↗</span></a></div></div></section>','<span class="round-link" aria-hidden="true">↗</span></a>'+controls+'</div></div></section>',1)
  if rel.as_posix()=='o-kompanii/index.html':page=render_company(page)
+ if rel.as_posix()=='obekty/index.html':page=render_objects(page)
  if rel.as_posix()=='uslugi/generalny-podryad/index.html':page=render_general_contract(page)
  if len(rel.parts)==3 and rel.parts[0]=='uslugi' and rel.parts[1] in SERVICES:page=render_specialist(page,rel.parts[1])
  page=bind_prepositions(page)
@@ -82,5 +84,6 @@ shutil.copy2(D/'interactions.js',target/'interactions.js')
 shutil.copy2(D/'company.css',target/'company.css')
 shutil.copy2(D/'services.css',target/'services.css')
 shutil.copy2(D/'services.js',target/'services.js')
+for name in ['objects.css','objects.js','projects.json']:shutil.copy2(D/name,target/name)
 if (D/'assets').exists():shutil.copytree(D/'assets',target/'assets',dirs_exist_ok=True)
 print(f'Design built: {len(pages)} pages; original prototype preserved.')
