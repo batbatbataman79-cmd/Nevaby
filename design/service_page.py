@@ -1,4 +1,4 @@
-"""Service-page components. Only general contracting is enabled until approval."""
+"""Shared service-page components and the approved general-contracting reference."""
 from pathlib import Path
 from html import escape
 import hashlib
@@ -12,13 +12,14 @@ TITLE = 'Генеральный подряд в Минске и Беларуси
 DESCRIPTION = 'НЕВАСТРОЙ — генеральный подрядчик в Минске и Беларуси. Промышленное, гражданское и коммерческое строительство. Комплекс строительных и инженерных работ.'
 
 
-def photo(name, alt, sizes='(max-width:850px) calc(100vw - 48px), 50vw', hero=False):
+def photo(name, alt, sizes='(max-width:850px) calc(100vw - 48px), 50vw', hero=False, *, folder='generalny-podryad'):
     from PIL import Image
-    large = ROOT/'assets/services/generalny-podryad'/f'{name}-large.webp'
+    large = ROOT/'assets/services'/folder/f'{name}-large.webp'
     width, height = Image.open(large).size
     small_width = Image.open(large.with_name(f'{name}-small.webp')).width
     loading = 'fetchpriority="high"' if hero else 'loading="lazy"'
-    return f'<picture class="sv-picture"><img src="{ASSET}{name}-large.webp" srcset="{ASSET}{name}-small.webp {small_width}w, {ASSET}{name}-large.webp {width}w" sizes="{sizes}" width="{width}" height="{height}" alt="{escape(alt)}" {loading} decoding="async"></picture>'
+    asset = f'design/assets/services/{folder}/'
+    return f'<picture class="sv-picture"><img src="{asset}{name}-large.webp" srcset="{asset}{name}-small.webp {small_width}w, {asset}{name}-large.webp {width}w" sizes="{sizes}" width="{width}" height="{height}" alt="{escape(alt)}" {loading} decoding="async"></picture>'
 
 
 def section(id, content, kind=''):
@@ -29,12 +30,12 @@ def heading(id, title, description='', split=True):
     return f'<div class="sv-heading{ " sv-heading-split" if split else ""}"><h2 id="{id}-title">{title}</h2>'+ (f'<p>{description}</p>' if description else '')+'</div>'
 
 
-def inquiry(label='Обсудить проект'):
-    return f'<button class="btn primary" data-inquiry="Генеральный подряд">{label}<span aria-hidden="true">↗</span></button>'
+def inquiry(label='Обсудить проект', service='Генеральный подряд'):
+    return f'<button class="btn primary" data-inquiry="{escape(service)}">{label}<span aria-hidden="true">↗</span></button>'
 
 
-def cta(id, title, description, label='Запросить коммерческое предложение', final=False):
-    return section(id,f'<div class="sv-cta-panel">{heading(id,title,split=False)}<div><p>{description}</p>{inquiry(label)}</div></div>','sv-cta'+(' sv-final' if final else ''))
+def cta(id, title, description, label='Запросить коммерческое предложение', final=False, service='Генеральный подряд'):
+    return section(id,f'<div class="sv-cta-panel">{heading(id,title,split=False)}<div><p>{description}</p>{inquiry(label,service)}</div></div>','sv-cta'+(' sv-final' if final else ''))
 
 
 BENEFITS = [
@@ -97,16 +98,22 @@ def render_general_contract(page):
     relations=section('related',heading('related','Другие направления<br>строительных работ',split=False)+'<div class="sv-related-links">'+''.join(f'<a href="design/uslugi/{slug}/index.html">{name}<span aria-hidden="true">↗</span></a>' for name,slug in related)+'</div>')
     final=cta('contact-project','Обсудим ваш<br>строительный проект.','Расскажите о задаче, которую необходимо реализовать. Предоставьте исходные данные для подготовки коммерческого предложения. К форме можно прикрепить техническое задание.',final=True)
     main='<main id="main">'+hero+benefits+overview+types+scope+mid+portfolio+steps+price+expertise+faq+relations+final+contacts+'</main>'
+    return finish_service_page(page, main)
+
+
+def finish_service_page(page, main, *, name='Генеральный подряд', h1='Генеральный подряд в строительстве', url=URL, title=TITLE, description=DESCRIPTION, asset=ASSET):
+    URL, TITLE, DESCRIPTION, ASSET = url, title, description, asset
     page=re.sub(r'<main\b.*?</main>',lambda _:main,page,count=1,flags=re.S).replace('<body>','<body class="service-page">')
     page=re.sub(r'<title>.*?</title>','<title>'+TITLE+'</title>',page)
     page=re.sub(r'<meta name="description"[^>]+>','<meta name="description" content="'+DESCRIPTION+'">',page)
     page=re.sub(r'<meta property="og:(?:title|description)"[^>]+>','',page)
     site='https://batbatbataman79-cmd.github.io/Nevaby/'
     graph={'@context':'https://schema.org','@graph':[
-        {'@type':'Service','@id':URL+'#service','name':'Генеральный подряд в строительстве','serviceType':'Генеральный подряд','description':DESCRIPTION,'url':URL,'areaServed':{'@type':'Country','name':'Беларусь'},'provider':{'@type':'Organization','@id':'https://www.neva.by/#organization','name':'НЕВАСТРОЙ','legalName':'ООО «Авикомтрейд»','url':'https://www.neva.by/'}},
-        {'@type':'BreadcrumbList','@id':URL+'#breadcrumbs','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':href} for i,(name,href) in enumerate([('Главная',site+'design/'),('Услуги',site+'design/uslugi/'),('Генеральный подряд',URL)],1)]}]}
+        {'@type':'Service','@id':URL+'#service','name':h1,'serviceType':name,'description':DESCRIPTION,'url':URL,'areaServed':{'@type':'Country','name':'Беларусь'},'provider':{'@type':'Organization','@id':'https://www.neva.by/#organization','name':'НЕВАСТРОЙ','legalName':'ООО «Авикомтрейд»','url':'https://www.neva.by/'}},
+        {'@type':'BreadcrumbList','@id':URL+'#breadcrumbs','itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':href} for i,(label,href) in enumerate([('Главная',site+'design/'),('Услуги',site+'design/uslugi/'),(name,URL)],1)]}]}
     version=hashlib.sha256((ROOT/'services.css').read_bytes()).hexdigest()[:10]
     metadata=f'<link rel="canonical" href="{URL}"><meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESCRIPTION}"><meta property="og:type" content="website"><meta property="og:url" content="{URL}"><meta property="og:locale" content="ru_BY"><meta property="og:image" content="{site}{ASSET}hero-large.webp"><meta property="og:image:alt" content="Архитектурная AI-иллюстрация строительства промышленного комплекса"><link rel="stylesheet" href="design/services.css?v={version}"><script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False)+'</script>'
+    if name!='Генеральный подряд':metadata=metadata.replace('Архитектурная AI-иллюстрация строительства промышленного комплекса',escape('AI-иллюстрация: '+name))
     js_version=hashlib.sha256((ROOT/'services.js').read_bytes()).hexdigest()[:10]
     page=page.replace('</head>',metadata+'</head>').replace('</body>',f'<script src="design/services.js?v={js_version}" defer></script></body>')
     # Extend the existing demo form only on this service page.

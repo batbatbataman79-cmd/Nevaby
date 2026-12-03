@@ -1,0 +1,73 @@
+{
+  "slug": "asfaltirovanie",
+  "name": "Асфальтирование",
+  "widths": [
+    {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "overflowHeadings": [],
+      "benefitColumns": 4,
+      "brokenImages": []
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflowHeadings": [],
+      "benefitColumns": 4,
+      "brokenImages": []
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "overflowHeadings": [],
+      "benefitColumns": 4,
+      "brokenImages": []
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "overflowHeadings": [],
+      "benefitColumns": 4,
+      "brokenImages": []
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflowHeadings": [],
+      "benefitColumns": 2,
+      "brokenImages": []
+    },
+    {
+      "width": 430,
+      "scrollWidth": 430,
+      "overflowHeadings": [],
+      "benefitColumns": 2,
+      "brokenImages": []
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "overflowHeadings": [],
+      "benefitColumns": 2,
+      "brokenImages": []
+    },
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "overflowHeadings": [],
+      "benefitColumns": 2,
+      "brokenImages": []
+    }
+  ],
+  "jsErrors": [],
+  "localResourceErrors": [],
+  "externalConsoleErrors": [],
+  "interactions": [
+    "reduced motion",
+    "FAQ Enter/Space",
+    "mobile menu, Escape and background inert",
+    "service context, required fields, phone, email, consent, attachment, privacy dialog, demo confirmation",
+    "header inquiry context"
+  ],
+  "faqCopyReview": "Distinct questions; revised copy rechecked at all 8 widths"
+}
