@@ -1,0 +1,107 @@
+{
+  "url": "http://127.0.0.1:5183/design/uslugi/generalny-podryad/",
+  "widths": [
+    {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "h1": 1,
+      "benefitColumns": 4,
+      "overflowHeadings": [],
+      "badImages": []
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "h1": 1,
+      "benefitColumns": 4,
+      "overflowHeadings": [],
+      "badImages": []
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "h1": 1,
+      "benefitColumns": 4,
+      "overflowHeadings": [],
+      "badImages": []
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "h1": 1,
+      "benefitColumns": 4,
+      "overflowHeadings": [],
+      "badImages": []
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "h1": 1,
+      "benefitColumns": 2,
+      "overflowHeadings": [],
+      "badImages": []
+    },
+    {
+      "width": 430,
+      "scrollWidth": 430,
+      "h1": 1,
+      "benefitColumns": 2,
+      "overflowHeadings": [],
+      "badImages": []
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": 1,
+      "benefitColumns": 2,
+      "overflowHeadings": [],
+      "badImages": []
+    },
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "h1": 1,
+      "benefitColumns": 2,
+      "overflowHeadings": [],
+      "badImages": []
+    }
+  ],
+  "jsErrors": [],
+  "consoleErrors": [
+    {
+      "message": "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+      "url": "https://ad.mail.ru/cm.gif"
+    },
+    {
+      "message": "Failed to load resource: net::ERR_TOO_MANY_REDIRECTS",
+      "url": "https://ads.gpm-ssp.ru/match"
+    }
+  ],
+  "requestFailures": [
+    {
+      "url": "https://ad.mail.ru/cm.gif",
+      "error": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://exchange.buzzoola.com/cookiesync/redirect",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://pixel.dsp.onetarget.ru/yandex/sync",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ads.gpm-ssp.ru/match",
+      "error": "net::ERR_TOO_MANY_REDIRECTS"
+    },
+    {
+      "url": "http://127.0.0.1:5183/design/assets/services/generalny-podryad/hero-large.webp",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "failedLocalResources": [],
+  "faq": "keyboard open/close passed",
+  "form": "validation, consent, privacy dialog, context and demo confirmation passed; no transmission",
+  "mobileMenu": "passed",
+  "reducedMotion": "passed"
+}
