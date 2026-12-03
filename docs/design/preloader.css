@@ -1,0 +1,15 @@
+.preloader-active .pl-emblem{transform-box:view-box;transform-origin:118px 114px;animation:pl-settle .42s .9s cubic-bezier(.22,1,.36,1) both}
+.preloader-active .pl-part{transform-box:fill-box;transform-origin:center;animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:both}
+.preloader-active .pl-frame{animation-name:pl-frame;animation-delay:.06s}
+.preloader-active .pl-column{animation-name:pl-column;animation-delay:.2s}
+.preloader-active .pl-beam{animation-name:pl-beam;animation-delay:.34s}
+.preloader-active .pl-wordmark{animation:pl-wordmark .38s 1.37s cubic-bezier(.22,1,.36,1) both}
+.preloader-active .pl-accent{animation:pl-accent .24s 1.78s cubic-bezier(.22,1,.36,1) both}
+#brand-preloader.pl-leaving{opacity:0;transition:opacity .26s ease;pointer-events:none}
+@keyframes pl-frame{from{opacity:0;transform:translate(-28px,-46px)}to{opacity:1;transform:none}}
+@keyframes pl-column{from{opacity:0;transform:translate(40px,42px)}to{opacity:1;transform:none}}
+@keyframes pl-beam{from{opacity:0;transform:translate(-66px,32px)}to{opacity:1;transform:none}}
+@keyframes pl-settle{from{transform:translateX(538px) scale(1.25)}to{transform:translateX(0) scale(1)}}
+@keyframes pl-wordmark{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes pl-accent{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.preloader-active #brand-preloader{display:none}.preloader-active .pl-emblem,.preloader-active .pl-part,.preloader-active .pl-wordmark,.preloader-active .pl-accent{animation:none}#brand-preloader.pl-leaving{transition:none}}

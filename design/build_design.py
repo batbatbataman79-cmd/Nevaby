@@ -6,6 +6,7 @@ from specialist_pages import render_specialist
 from service_content import SERVICES
 from objects_page import render_objects
 from equipment_page import render_equipment
+from preloader import preloader
 R=Path(__file__).resolve().parent.parent
 D=R/'design'
 source=(R/'docs/index.html').read_text(encoding='utf-8')
@@ -78,6 +79,7 @@ for path in pages:
  if rel.as_posix()=='uslugi/generalny-podryad/index.html':page=render_general_contract(page)
  if len(rel.parts)==3 and rel.parts[0]=='uslugi' and rel.parts[1] in SERVICES:page=render_specialist(page,rel.parts[1])
  page=bind_prepositions(page)
+ page=preloader(page)
  for asset,version in versions.items():page=page.replace('"'+asset+'"','"'+asset+'?v='+version+'"')
  for root in [D,target]:
   out=root/rel;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page,encoding='utf-8')
@@ -88,5 +90,6 @@ shutil.copy2(D/'services.css',target/'services.css')
 shutil.copy2(D/'services.js',target/'services.js')
 for name in ['objects.css','objects.js','projects.json']:shutil.copy2(D/name,target/name)
 shutil.copy2(D/'equipment.css',target/'equipment.css')
+for name in ['preloader.css','preloader.js']:shutil.copy2(D/name,target/name)
 if (D/'assets').exists():shutil.copytree(D/'assets',target/'assets',dirs_exist_ok=True)
 print(f'Design built: {len(pages)} pages; original prototype preserved.')
