@@ -19,10 +19,15 @@
   addEventListener('scroll',highlight,{passive:true});addEventListener('resize',highlight);
  }
  document.querySelectorAll('[data-legal]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#legal-'+button.dataset.legal).showModal()));
- document.querySelector('.inline-inquiry')?.addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;form.querySelector('.inline-result').textContent='Спасибо! Форма заполнена верно. Это прототип — заявка не отправлена.';});
+ const inlineForm=document.querySelector('.inline-inquiry');
+ if(inlineForm){
+  const note=inlineForm.querySelector('.inline-result'),initialNote=note.textContent;
+  inlineForm.addEventListener('input',()=>{note.textContent=initialNote;});
+  inlineForm.addEventListener('submit',event=>{event.preventDefault();if(!inlineForm.reportValidity())return;note.textContent='Спасибо! Форма заполнена верно. Это прототип — заявка не отправлена.';});
+ }
  const carousel=document.querySelector('.hero-photo-panel');if(!carousel)return;
  const image=carousel.querySelector('.belexpo-photo'),project=carousel.querySelector('.photo-project'),status=carousel.querySelector('.slide-status');
- const slides=[{src:'design/assets/belexpo-editorial.png',title:'BELEXPO',description:'Благоустройство территории',href:'design/obekty/belexpo/index.html',alt:'AI-визуализация BELEXPO по фотографии объекта'},{src:'design/assets/ratomka-editorial.png',title:'Ратомка',description:'Инженерные сети и благоустройство',href:'design/obekty/ratomka/index.html',alt:'AI-визуализация двора жилого комплекса в Ратомке по фотографии объекта'},{src:'design/assets/minsk-mir-editorial.png',title:'Минск-Мир',description:'Генплан, благоустройство и инженерные сети',href:'design/obekty/minsk-mir/index.html',alt:'AI-визуализация жилого комплекса Минск-Мир'}];
+ const slides=[{src:'design/assets/belexpo-editorial.webp',title:'BELEXPO',description:'Благоустройство территории',href:'design/obekty/belexpo/index.html',alt:'AI-визуализация BELEXPO по фотографии объекта'},{src:'design/assets/ratomka-editorial.webp',title:'Ратомка',description:'Инженерные сети и благоустройство',href:'design/obekty/ratomka/index.html',alt:'AI-визуализация двора жилого комплекса в Ратомке по фотографии объекта'},{src:'design/assets/minsk-mir-editorial.webp',title:'Минск-Мир',description:'Генплан, благоустройство и инженерные сети',href:'design/obekty/minsk-mir/index.html',alt:'AI-визуализация жилого комплекса Минск-Мир'}];
  let index=0,timer,changing=false,hovered=false;
  const layer=document.createElement('img');layer.className='belexpo-photo slide-layer';layer.alt='';layer.setAttribute('aria-hidden','true');carousel.insertBefore(layer,image.nextSibling);
  function schedule(){clearTimeout(timer);if(!reduced.matches&&!document.hidden&&!hovered&&!carousel.contains(document.activeElement))timer=setTimeout(()=>show(index+1),6500);}
