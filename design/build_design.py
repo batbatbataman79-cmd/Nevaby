@@ -1,5 +1,5 @@
 from pathlib import Path
-import re,shutil
+import re,shutil,hashlib
 R=Path(__file__).resolve().parent.parent
 D=R/'design'
 source=(R/'docs/index.html').read_text(encoding='utf-8')
@@ -44,6 +44,7 @@ def bind_prepositions(page):
    parts[i]=re.sub(r'(?<![\w-])(в|во|к|ко|с|со|у|о|об|обо|на|по|из|от|до|за|под|над|при|про|для|без|через|перед|между|и|а) +$',lambda m:m[1]+'\u00a0',parts[i],flags=re.I)
  return ''.join(parts)
 
+versions={name:hashlib.sha256(path.read_bytes()).hexdigest()[:10] for name,path in [('design/style.css',D/'style.css'),('design/interactions.js',D/'interactions.js'),('assets/app.js',R/'docs/assets/app.js')]}
 pages=[p for p in (R/'docs').rglob('*.html') if 'design' not in p.relative_to(R/'docs').parts and 'assets' not in p.relative_to(R/'docs').parts]
 for path in pages:
  rel=path.relative_to(R/'docs')
@@ -66,6 +67,7 @@ for path in pages:
   controls='<div class="hero-controls"><button data-slide="previous" aria-label="Предыдущий проект">←</button><button data-slide="next" aria-label="Следующий проект">→</button><span class="slide-status" aria-live="off">1 / 3</span></div>'
   page=page.replace('<span class="round-link" aria-hidden="true">↗</span></a></div></div></section>','<span class="round-link" aria-hidden="true">↗</span></a>'+controls+'</div></div></section>',1)
  page=bind_prepositions(page)
+ for asset,version in versions.items():page=page.replace('"'+asset+'"','"'+asset+'?v='+version+'"')
  for root in [D,target]:
   out=root/rel;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page,encoding='utf-8')
 shutil.copy2(D/'style.css',target/'style.css')
