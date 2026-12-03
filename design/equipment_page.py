@@ -8,6 +8,7 @@ ROOT=Path(__file__).parent
 
 def render_equipment(page):
     assets=json.loads((ROOT/'equipment-assets.json').read_text(encoding='utf-8'))
+    page=page.replace('бульдозеры.<br>','бульдозеры. <br>',1)
     def update_grid(match):
         grid=match[0]
         for asset in assets:
