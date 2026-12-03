@@ -1,0 +1,98 @@
+[
+  {
+    "name": "ЭКСКАВАТОР-ПОГРУЗЧИК CASE 695",
+    "original": "assets/source/6b0870bfba47bb.jpg",
+    "file": "6b0870bfba47bb.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "ЭКСКАВАТОР-ПОГРУЗЧИК JCB 4 CX",
+    "original": "assets/source/5c47e349d770e4.jpg",
+    "file": "5c47e349d770e4.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "ЭКСКАВАТОР-ПОГРУЗЧИК CAT 428",
+    "original": "assets/source/909955a6a7df59.jpg",
+    "file": "909955a6a7df59.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "ФРОНТАЛЬНЫЙ ПОГРУЗЧИК SHANTUI SL30",
+    "original": "assets/source/bb8e8aa5e263f2.jpg",
+    "file": "bb8e8aa5e263f2.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "МИНИ-ПОГРУЗЧИК BOBCAT 190",
+    "original": "assets/source/49658302d1be13.jpg",
+    "file": "49658302d1be13.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "ГУСЕНИЧНЫЙ ЭКСКАВАТОР HITACHI ZX200-5G",
+    "original": "assets/source/babe23df73a05b.jpg",
+    "file": "babe23df73a05b.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "САМОСВАЛ МАН TGA 390",
+    "original": "assets/source/042348ce518739.jpg",
+    "file": "042348ce518739.webp",
+    "method": "background-cutout"
+  },
+  {
+    "name": "ЭКСКАВАТОР КОЛЕСНЫЙ CAT 318",
+    "original": "assets/source/dba012ea02292d.jpg",
+    "file": "dba012ea02292d.webp",
+    "method": "background-cutout"
+  },
+  {
+    "name": "КАТОК ГРУНТОВЫЙ CAT CS68B 16ТОНН",
+    "original": "assets/source/311156d130c777.jpg",
+    "file": "311156d130c777.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "БУЛЬДОЗЕР CAT D5K",
+    "original": "assets/source/6fac1e3b3548c8.jpg",
+    "file": "6fac1e3b3548c8.webp",
+    "method": "background-cutout"
+  },
+  {
+    "name": "ЭКСКАВАТОР HYUNDAI 250",
+    "original": "assets/source/b79b7e2725d414.jpg",
+    "file": "b79b7e2725d414.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "ЭКСКАВАТОР ГУСЕНИЧНЫЙ HITACHI 200",
+    "original": "assets/source/a90398c08e79f8.jpg",
+    "file": "a90398c08e79f8.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "Фронтальный погрузчик LiuGong 835H",
+    "original": "assets/source/172e57d992a3e1.jpg",
+    "file": "172e57d992a3e1.webp",
+    "method": "reference-edit"
+  },
+  {
+    "name": "Бульдозер LIEBHERR PR 734 LGP",
+    "original": "assets/source/9147d5b0dcf8ae.jpg",
+    "file": "9147d5b0dcf8ae.webp",
+    "method": "background-cutout"
+  },
+  {
+    "name": "Погрузчик фронтальный SDLG",
+    "original": "assets/source/0c24299adbe1cd.jpg",
+    "file": "0c24299adbe1cd.webp",
+    "method": "background-cutout"
+  },
+  {
+    "name": "Экскаватор SUNWARD 265F",
+    "original": "assets/source/18b52c3a58cb6b.jpg",
+    "file": "18b52c3a58cb6b.webp",
+    "method": "reference-edit"
+  }
+]

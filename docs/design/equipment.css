@@ -1,0 +1,13 @@
+/* Refine this inventory only; shared filters, shell and enquiry behavior stay intact. */
+.equipment-page .equipment-grid{align-items:stretch}
+.equipment-page .equipment-card{display:flex;flex-direction:column;min-width:0;height:100%}
+.equipment-page .equipment-card[hidden]{display:none}
+.equipment-page .equipment-card>.source-photo{flex:none;aspect-ratio:16/10;position:relative;padding:0;background:var(--bg);border-radius:0}
+.equipment-page .equipment-card>.source-photo>img{position:absolute;inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);object-fit:contain;object-position:center;background:transparent;border-radius:0}
+.equipment-page .equipment-card>.source-photo>span{bottom:8px;right:12px;background:var(--bg);color:var(--ink)}
+.equipment-page .equipment-copy{display:flex;flex-direction:column;flex:1;min-width:0;padding:24px}
+.equipment-page .equipment-copy h2{margin:0;min-block-size:3.9em;overflow-wrap:anywhere}
+.equipment-page .equipment-copy>p{margin:18px 0 24px}
+.equipment-page .equipment-copy>.btn{margin-top:auto;min-height:54px;width:100%;align-self:stretch}
+.equipment-page .equipment-image-note{margin-top:12px;max-width:780px}
+@media(max-width:600px){.equipment-page .equipment-copy{padding:22px}.equipment-page .equipment-card>.source-photo>img{inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}}
