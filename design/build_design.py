@@ -1,5 +1,6 @@
 from pathlib import Path
 import re,shutil,hashlib
+from company_page import render_company
 R=Path(__file__).resolve().parent.parent
 D=R/'design'
 source=(R/'docs/index.html').read_text(encoding='utf-8')
@@ -66,11 +67,13 @@ for path in pages:
   page=page.replace('<div class="hero-photo-panel">','<div class="hero-photo-panel" role="region" aria-label="Проекты компании" aria-roledescription="карусель">')
   controls='<div class="hero-controls"><button data-slide="previous" aria-label="Предыдущий проект">←</button><button data-slide="next" aria-label="Следующий проект">→</button><span class="slide-status" aria-live="off">1 / 3</span></div>'
   page=page.replace('<span class="round-link" aria-hidden="true">↗</span></a></div></div></section>','<span class="round-link" aria-hidden="true">↗</span></a>'+controls+'</div></div></section>',1)
+ if rel.as_posix()=='o-kompanii/index.html':page=render_company(page)
  page=bind_prepositions(page)
  for asset,version in versions.items():page=page.replace('"'+asset+'"','"'+asset+'?v='+version+'"')
  for root in [D,target]:
   out=root/rel;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page,encoding='utf-8')
 shutil.copy2(D/'style.css',target/'style.css')
 shutil.copy2(D/'interactions.js',target/'interactions.js')
+shutil.copy2(D/'company.css',target/'company.css')
 if (D/'assets').exists():shutil.copytree(D/'assets',target/'assets',dirs_exist_ok=True)
 print(f'Design built: {len(pages)} pages; original prototype preserved.')
