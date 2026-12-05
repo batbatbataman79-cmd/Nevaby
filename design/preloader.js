@@ -13,16 +13,16 @@
  }
  function finish(immediate=false){
   if(finished)return;finished=true;
-  try{sessionStorage.setItem('nevaby-preloader-v1','seen');}catch{}
+  try{sessionStorage.setItem('nevaby-preloader-v2','seen');}catch{}
   if(immediate||reduced.matches){release();return;}
-  loader.classList.add('pl-leaving');setTimeout(release,280);
+  loader.classList.add('pl-leaving');setTimeout(release,340);
  }
  function onKey(event){if(event.key==='Tab')event.preventDefault();if(event.key==='Escape')finish(true);}
  function onReduced(){if(reduced.matches)finish(true);}
  function onTimeout(){finished=true;release();}
  document.addEventListener('keydown',onKey,true);reduced.addEventListener('change',onReduced);
  addEventListener('nevaby-preloader-timeout',onTimeout);
- const finalAnimation=loader.querySelector('.pl-accent').getAnimations()[0];
- if(finalAnimation)finalAnimation.finished.then(()=>setTimeout(()=>finish(),180)).catch(()=>finish(true));
+ const finalAnimation=loader.querySelector('.pl-line-bottom').getAnimations()[0];
+ if(finalAnimation)finalAnimation.finished.then(()=>setTimeout(()=>finish(),800)).catch(()=>finish(true));
  else setTimeout(()=>finish(),2200);
 })();
