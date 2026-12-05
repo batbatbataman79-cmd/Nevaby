@@ -42,6 +42,13 @@ def design_links(page):
    href='design/'+href
   return 'href="'+href+'"'
  return re.sub(r'href="([^\"]+)"',replace,page)
+def remove_heading_periods(page):
+ def clean(match):
+  content=re.sub(r'\.(?=(?:\s|</[^>]+>)*$)','',match[2])
+  content=re.sub(r'<span class="orange">\s*</span>','',content)
+  return match[1]+content+match[3]
+ return re.sub(r'(<h[1-6]\b[^>]*>)(.*?)(</h[1-6]>)',clean,page,flags=re.S|re.I)
+
 def bind_prepositions(page):
  # Keep attributes, scripts and styles byte-for-byte; only typeset visible text.
  parts=re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<[^>]+>)',page,flags=re.S|re.I)
@@ -84,6 +91,7 @@ for path in pages:
  if rel.as_posix()=='nasha-tekhnika/index.html':page=render_equipment(page)
  if rel.as_posix()=='uslugi/generalny-podryad/index.html':page=render_general_contract(page)
  if len(rel.parts)==3 and rel.parts[0]=='uslugi' and rel.parts[1] in SERVICES:page=render_specialist(page,rel.parts[1])
+ page=remove_heading_periods(page)
  page=bind_prepositions(page)
  page=preloader(page)
  for asset,version in versions.items():page=page.replace('"'+asset+'"','"'+asset+'?v='+version+'"')
