@@ -1,3 +1,5 @@
+#brand-preloader{overflow:hidden}
+.pl-watermark{position:absolute;z-index:0;left:50%;top:50%;width:100vw;max-width:none;height:auto;transform:translate(-50%,-50%);opacity:.035;pointer-events:none}
 .pl-scene{--pl-helmet-height:min(66svh,760px);--pl-font:6.7vw;position:relative;isolation:isolate;width:96vw;height:94svh;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.035em}
 .pl-line{position:absolute;z-index:1;left:0;width:100%;text-align:center;white-space:nowrap;font-size:var(--pl-font);line-height:1.08}
 .pl-line-top{top:calc(50% - var(--pl-helmet-height)*.45 - var(--pl-font)*.82);color:#1f1f1f}
