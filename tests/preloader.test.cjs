@@ -1,13 +1,12 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const html=read('docs/design/index.html'),original=read('design/assets/preloader-symbol.svg');
-test('helmet carries the supplied symbol without changing its contours',()=>{
- const logo=html.match(/<g class="pl-helmet-symbol".*?<\/g>/s)[0];
- const paths=[...original.matchAll(/<path[^>]+d="([^"]+)"/g)];
- assert.equal(paths.length,2);
- for(const p of paths)assert(logo.includes(`d="${p[1]}"`));
- assert(html.includes('За каждым объектом'));
- assert(html.includes('система решений'));
+const html=read('docs/design/index.html');
+test('preloader loads the generated helmet and displays the uppercase statement',()=>{
+ assert.match(html,/<img class="pl-helmet"[^>]+src="design\/assets\/preloader-helmet\.webp\?v=/);
+ assert(html.includes('ЗА КАЖДЫМ ОБЪЕКТОМ'));
+ assert(html.includes('СИСТЕМА РЕШЕНИЙ'));
+ assert(html.includes('rel="preload" as="image"'));
+ assert(fs.statSync(path.join(root,'docs/design/assets/preloader-helmet.webp')).size<250000);
 });
 test('every design route gets one loader and staging restrictions stay intact',()=>{
  function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(f=>f.isDirectory()?files(path.join(dir,f.name)):f.name.endsWith('.html')?[path.join(dir,f.name)]:[])}
