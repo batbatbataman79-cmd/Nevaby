@@ -21,7 +21,7 @@ def render_equipment(page):
         return grid.replace('aria-label="Увеличить:','aria-label="Открыть исходное фото:').replace('<span>Увеличить</span>','<span>Исходное фото</span>')
     page=re.sub(r'<div class="equipment-grid filter-grid">.*?(?=<p class="source-note">)',update_grid,page,count=1,flags=re.S)
     page=page.replace('<body>','<body class="equipment-page">')
-    note='<p class="source-note equipment-image-note">Для карточек удалён фон с фотографий; часть изображений подготовлена с AI по исходным снимкам. По нажатию на изображение открывается оригинальная фотография компании.</p>'
-    page=page.replace('</div></section><section class="contact-band">',note+'</div></section><section class="contact-band">',1)
+    page=re.sub(r'<br>\s*Каталог техники со старого сайта компании\.','',page,count=1)
+    page=re.sub(r'<p class="source-note">.*?</p>','',page,flags=re.S)
     version=hashlib.sha256((ROOT/'equipment.css').read_bytes()).hexdigest()[:10]
     return page.replace('</head>',f'<link rel="stylesheet" href="design/equipment.css?v={version}"></head>')

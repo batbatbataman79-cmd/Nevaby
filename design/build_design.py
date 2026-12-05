@@ -73,6 +73,12 @@ for path in pages:
   page=page.replace('<div class="hero-photo-panel">','<div class="hero-photo-panel" role="region" aria-label="Проекты компании" aria-roledescription="карусель">')
   controls='<div class="hero-controls"><button data-slide="previous" aria-label="Предыдущий проект">←</button><button data-slide="next" aria-label="Следующий проект">→</button><span class="slide-status" aria-live="off">1 / 3</span></div>'
   page=page.replace('<span class="round-link" aria-hidden="true">↗</span></a></div></div></section>','<span class="round-link" aria-hidden="true">↗</span></a>'+controls+'</div></div></section>',1)
+ if rel.as_posix()=='kontakty/index.html':
+  page=re.sub(r'(<div class="legal-head"><h2>.*?</h2>)<p>.*?</p>',r'\1',page,count=1,flags=re.S)
+ if rel.as_posix()=='sertifikaty/index.html':
+  page=re.sub(r'<div class="notice"><strong>Сканы из действующей структуры старого сайта</strong><p>.*?</p></div>','',page,count=1,flags=re.S)
+ if rel.as_posix()=='blog/index.html':
+  page=re.sub(r'<p class="intro">.*?</p>','',page,count=1,flags=re.S)
  if rel.as_posix()=='o-kompanii/index.html':page=render_company(page)
  if rel.as_posix()=='obekty/index.html':page=render_objects(page)
  if rel.as_posix()=='nasha-tekhnika/index.html':page=render_equipment(page)
